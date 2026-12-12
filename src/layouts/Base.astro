@@ -1,0 +1,64 @@
+---
+import '../styles/global.css';
+import {links} from '../data/projects';
+import Icon from '../components/Icon.astro';
+interface Props { title:string; description?:string; image?:string; active?:string; noindex?:boolean }
+const {title,description='Mohtashim Monowar — filmmaker and multidisciplinary creative exploring film, design and technology.',image='/images/video-0.webp',active='',noindex=false}=Astro.props;
+const canonical=new URL(Astro.url.pathname,Astro.site);
+const socialImage=new URL(image,Astro.site);
+const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch','/contact/']];
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="description" content={description}/>
+  <meta name="referrer" content="strict-origin-when-cross-origin"/>
+  <meta name="theme-color" content="#f5f3ee"/>
+  {noindex&&<meta name="robots" content="noindex"/>}
+  <title>{title} — Mohtashim Monowar</title>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:title" content={title+' — Mohtashim Monowar'}/>
+  <meta property="og:description" content={description}/>
+  <meta property="og:url" content={canonical}/>
+  <meta property="og:image" content={socialImage}/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <link rel="preload" href="/fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin/>
+<noscript><style>@media(max-width:760px){.site-header nav{display:flex;position:static;padding:0;flex-direction:row;gap:10px;border:none;visibility:visible;opacity:1;transform:none;pointer-events:auto;flex-wrap:wrap}.site-header nav a{font-size:.75rem;padding:0;border:none}.site-header nav .contact-slot{width:auto;margin:0}.menu-toggle{display:none}.header-inner{flex-wrap:wrap;height:auto;padding-block:15px}}</style></noscript>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="/" class="wordmark" aria-label="Monowar home">MONOWAR<span>.</span></a>
+      <span class="header-label mono">Independent creative<br/>Lancaster, PA · US</span>
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav"><span>Menu</span><span class="menu-icon"><Icon name="plus" size={23}/></span></button>
+      <nav id="site-nav" aria-label="Main navigation">
+        {nav.map(([label,href])=>href==='/contact/'?<div class="contact-slot"><a href={href} aria-current={active==='Contact'?'page':undefined} class="nav-contact"><span>Get in touch</span><span class="contact-sparkle"><Icon name="sparkle" size={20}/></span></a></div>:<a href={href} aria-current={active===label?'page':undefined} class:list={[active===label&&'active']}>{label}</a>)}
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1"><slot/></main>
+  <footer>
+    <div class="shell footer-inner">
+       <div><p class="mono footer-kicker"><span class="signal-dot"></span> OPEN TO CREATIVE CONVERSATIONS</p><a class="footer-heading" href="/contact/">Let's make<br/> something<span>.</span> <span class="arrow">↗</span></a></div>
+       <div class="footer-links"><a href={'mailto:'+links.email}>Email ↗</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={links.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a><a href={links.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
+    </div>
+    <div class="shell bottom-line"><span>© {new Date().getFullYear()} MOHTASHIM MONOWAR</span><span>MADE WITH INTENTION · BUILT FOR THE WEB</span><a href="#main">BACK TO TOP ↑</a></div>
+  </footer>
+  <script>
+    import '../scripts/featured-preview';
+    import '../scripts/motion';
+    const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
+    const nav=document.querySelector<HTMLElement>('#site-nav');
+    function close(){menu?.setAttribute('aria-expanded','false');nav?.classList.remove('open')}
+    menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('open',!open)});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){close();menu?.focus()}});
+    nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+    const mq=window.matchMedia('(min-width: 761px)');mq.addEventListener('change',close);
+  </script>
+</body>
+</html>

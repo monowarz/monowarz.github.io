@@ -1,0 +1,27 @@
+---
+import type {Project} from '../data/projects';
+import {projects} from '../data/projects';
+import Icon from './Icon.astro';
+import {existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+const {project:p,index=0,featured=false}=Astro.props as {project:Project,index?:number,featured?:boolean};
+const isVertical=p.slug==='short-form-stories';
+const group=p.collection?.map(slug=>projects.find(x=>x.slug===slug)).filter(Boolean);
+const hasPreview=featured&&p.preview&&existsSync(resolve(process.cwd(),'public',p.preview.replace(/^\//,'')));
+---
+<article class:list={['project-card',featured&&'feature-card',isVertical&&'vertical-card',group&&'collection-card',p.spotlight&&'spotlight-card',hasPreview&&'has-preview']} data-category={p.category}>
+  <a href={'/work/'+p.slug+'/'} class="project-link">
+    <div class:list={['project-art',isVertical&&'short-art',group&&'collection-art']}>
+      {isVertical?<div class="short-triptych">{p.videos?.slice(0,3).map(v=><img src={v.poster} alt={v.title+' poster'} loading="lazy"/>)}</div>:group?<div class="design-mosaic">{group.map(x=>x&&<img src={x.cover} alt={x.alt} loading="lazy" decoding="async"/>)}</div>:<img src={p.cover} alt={p.alt} loading={featured?'eager':'lazy'} decoding="async" fetchpriority={featured?'high':'auto'}/>}
+      {hasPreview&&<video class="featured-preview" data-preview-src={p.preview} poster={p.cover} muted loop playsinline preload="none" aria-hidden="true"></video>}
+      <span class="art-badge mono">{featured?'Featured · '+p.category:p.spotlight?'Design · Spotlight':p.category}</span>
+      <span class="art-arrow"><Icon name="arrow-up" size={22}/></span>
+    </div>
+    <div class="project-caption">
+      <div><div class="mono card-index">{String(index+1).padStart(2,'0')} / {p.kind}</div><h3>{p.title}<span aria-hidden="true"><Icon name="arrow-up" size={22}/></span></h3></div>
+      <span class="mono card-year">{p.year??'SELECTED'}</span>
+    </div>
+    <p>{p.description}</p>
+  </a>
+  {hasPreview&&<button class="preview-toggle" type="button" aria-pressed="false" aria-label="Play film preview"><span class="preview-play"><Icon name="play" size={16}/></span><span class="preview-pause" hidden><Icon name="pause" size={16}/></span><span class="preview-toggle-label">Preview</span></button>}
+</article>

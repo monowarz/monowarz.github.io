@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Signal Field" active="Lab" image="/images/signal-field.svg" description="A playable browser prototype exploring generative line forms and interaction.">
+  <article class="shell case-study lab-case">
+    <a class="back-link mono" href="/lab/">← CREATIVE LAB</a>
+    <header class="case-header"><span class="mono section-label">LAB 01 / WEBSITE PROTOTYPE</span><h1>Signal Field<span class="accent">.</span></h1><p>Can a small gesture become a visual composition? Move across the field or change its settings to explore the answer.</p></header>
+    <section class="experiment" aria-labelledby="experiment-label">
+      <div class="experiment-header"><span class="mono" id="experiment-label">SIGNAL FIELD / LIVE CANVAS</span><span class="mono"><span class="signal-dot"></span> LOCAL · NO CAMERA</span></div>
+      <div class="canvas-wrap"><canvas id="field" aria-label="Interactive generative drawing. Use sliders below to adjust motion and density."></canvas><noscript><img src="/images/signal-field.svg" alt="Static preview of the generative field"/></noscript></div>
+      <div class="experiment-controls">
+        <label>Density <output id="density-value">18</output><input id="density" type="range" min="4" max="36" value="18"/></label>
+        <label>Distortion <output id="distortion-value">40</output><input id="distortion" type="range" min="0" max="100" value="40"/></label>
+        <label>Motion <output id="motion-value">30</output><input id="motion" type="range" min="0" max="100" value="30"/></label>
+        <div class="experiment-actions"><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button><button type="button" id="save-image">Save image ↓</button></div>
+      </div>
+      <p class="experiment-hint">Move your pointer or touch the canvas. All rendering takes place locally in your browser.</p>
+    </section>
+    <div class="case-details"><aside class="case-meta"><div><span class="mono">STATUS</span><p>Working website prototype</p></div><div><span class="mono">MEDIUM</span><p>Canvas 2D / JavaScript</p></div><div><span class="mono">INPUT</span><p>Pointer, touch & sliders</p></div></aside><div class="case-story"><section><h2>The question</h2><p>How might viewer interaction change the shape of a digital artwork? This browser prototype turns movement into shifting line geometry.</p></section><section><h2>How it works</h2><p>The system draws a collection of parametric curves with phase offsets. Position and distortion modify the relationship between the curves; density changes their number. The interface does not need a camera or any external data.</p></section><section><h2>Next steps</h2><p>This demonstration was created as part of the new portfolio website. It is a starting point for developing a more personal audiovisual project, rather than a completed independent artwork.</p></section></div></div>
+  </article>
+</Base>
+<script>
+  const canvas=document.querySelector<HTMLCanvasElement>('#field')!;
+  const ctx=canvas.getContext('2d');
+  if(ctx){
+    const density=document.querySelector<HTMLInputElement>('#density')!, distortion=document.querySelector<HTMLInputElement>('#distortion')!, motion=document.querySelector<HTMLInputElement>('#motion')!, pause=document.querySelector<HTMLButtonElement>('#pause')!;
+    const prefersReduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let paused=prefersReduced.matches, px=.5,py=.5, phase=0, frame=0, last=performance.now(), visible=true, w=0,h=0;
+    function size(){const r=canvas.getBoundingClientRect();w=r.width;h=r.height;let dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);ctx!.setTransform(dpr,0,0,dpr,0,0);draw()}
+    function draw(){
+      ctx!.fillStyle='#181818';ctx!.fillRect(0,0,w,h);
+      ctx!.strokeStyle='#ffffff0f';ctx!.lineWidth=1;
+      for(let x=0;x<w;x+=48){ctx!.beginPath();ctx!.moveTo(x,0);ctx!.lineTo(x,h);ctx!.stroke()}
+      for(let y=0;y<h;y+=48){ctx!.beginPath();ctx!.moveTo(0,y);ctx!.lineTo(w,y);ctx!.stroke()}
+      const n=+density.value, d=+distortion.value/100, colors=['#ff5722','#f3d0b9','#ece7dd'];
+      for(let i=0;i<n;i++){
+        ctx!.beginPath();ctx!.strokeStyle=colors[i%3];ctx!.lineWidth=.8+i%3*.3;ctx!.globalAlpha=.47+(i%4)*.12;
+        let off=i/n*2, xscale=w*.39,yscale=h*.37;
+        for(let j=0;j<=260;j++){
+          let t=j/260*Math.PI*2;
+          let x=w/2+xscale*Math.sin(t*2+off*d+phase+(px-.5)*2)*(.75+.20*Math.cos(t*3+off));
+          let y=h/2+yscale*Math.sin(t*(2+py*2)+off+phase*.8)*(1-d*.18);
+          j===0?ctx!.moveTo(x,y):ctx!.lineTo(x,y);
+        }
+        ctx!.stroke();
+      }ctx!.globalAlpha=1;
+    }
+    function loop(now:number){const dt=Math.min(now-last,50);last=now;if(!paused&&visible&&document.visibilityState==='visible'){phase+=dt*.0007*(+motion.value/100);draw()}frame=requestAnimationFrame(loop)}
+    function setPaused(v:boolean){paused=v;pause.textContent=v?'Resume':'Pause';pause.setAttribute('aria-pressed',String(v));draw()}
+    const pointer=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));draw()};
+    canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerdown',pointer);
+    for(const input of [density,distortion,motion])input.addEventListener('input',()=>{document.querySelector('#'+input.id+'-value')!.textContent=input.value;draw()});
+    pause.addEventListener('click',()=>setPaused(!paused));
+    document.querySelector('#reset')?.addEventListener('click',()=>{density.value='18';distortion.value='40';motion.value='30';for(const input of [density,distortion,motion])document.querySelector('#'+input.id+'-value')!.textContent=input.value;phase=0;px=py=.5;setPaused(prefersReduced.matches)});
+    document.querySelector('#save-image')?.addEventListener('click',()=>{const a=document.createElement('a');a.download='signal-field.png';a.href=canvas.toDataURL('image/png');a.click()});
+    new ResizeObserver(size).observe(canvas);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(canvas);
+    prefersReduced.addEventListener('change',()=>setPaused(prefersReduced.matches));
+    size();setPaused(paused);frame=requestAnimationFrame(loop);
+    addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+  }
+</script>

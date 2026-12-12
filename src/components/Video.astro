@@ -1,0 +1,27 @@
+---
+const {id,poster,title,vertical=false}=Astro.props as {id:string,poster:string,title:string,vertical?:boolean};
+---
+<div class:list={['video-shell',vertical&&'vertical-video']}>
+  <div class="video-frame">
+    <button class="video-trigger" type="button" data-video={id} data-title={title} aria-label={'Play '+title}>
+      <img src={poster} alt={'Poster for '+title} loading="lazy"/>
+      <span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 4.8v14.4L20 12Z"/></svg></span>
+      <span class="video-label mono">PLAY VIDEO</span>
+    </button>
+  </div>
+  <div class="video-caption"><span>{title}</span><a href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.video-trigger').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      const id=btn.dataset.video;
+      if(!id||!/^[-\w]{11}$/.test(id))return;
+      const iframe=document.createElement('iframe');
+      iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
+      iframe.title=btn.dataset.title||'Video player';
+      iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
+      btn.replaceWith(iframe);iframe.focus();
+    })
+  })
+</script>

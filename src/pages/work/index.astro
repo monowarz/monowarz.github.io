@@ -1,0 +1,16 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectBrowser from '../../components/ProjectBrowser.astro';
+import {projects} from '../../data/projects';
+---
+<Base title="Selected work" active="Work" description="Selected films, social videos and visual design projects by Mohtashim Monowar.">
+  <section class="shell page-intro">
+    <div class="mono section-label">01 / PORTFOLIO</div>
+    <h1>Selected work<span class="accent">.</span></h1>
+    <p>Stories, visual systems and ideas brought to life across film, design and digital media.</p>
+  </section>
+  <section class="shell works-list">
+    <ProjectBrowser items={projects} updateURL={true}/>
+  </section>
+  <section class="shell crosslink"><h2>Looking for experiments?</h2><a class="inline-link" href="/lab/">Visit the creative lab ↗</a></section>
+</Base>

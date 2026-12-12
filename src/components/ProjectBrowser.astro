@@ -1,0 +1,54 @@
+---
+import {categories} from '../data/projects';
+import type {Project} from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+import Icon from './Icon.astro';
+interface Props {items:Project[]; limit?:number; offset?:number; updateURL?:boolean}
+const {items,limit=0,offset=0,updateURL=false}=Astro.props;
+---
+<div class="project-browser" data-project-browser data-page-size={limit} data-update-url={String(updateURL)}>
+  <div class="filter-bar">
+    <div class="filter-buttons" role="group" aria-label="Filter projects">
+      {categories.map((category,i)=><button type="button" data-filter={category} aria-pressed={i===0?'true':'false'}>{category==='All work'&&<Icon name="grid" size={14}/>} {category}</button>)}
+    </div>
+    <span class="mono project-count" aria-live="polite">{items.length} PROJECTS</span>
+  </div>
+  <div class="project-grid">{items.map((p,i)=><ProjectCard project={p} index={i+offset}/>)}</div>
+  <div class="section-end more-wrap" hidden><button class="button outline more-button" type="button">See more work <Icon name="plus" size={18}/></button></div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-project-browser]').forEach(root=>{
+    const buttons=[...root.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards=[...root.querySelectorAll<HTMLElement>('.project-card')];
+    const count=root.querySelector<HTMLElement>('.project-count');
+    const more=root.querySelector<HTMLButtonElement>('.more-button');
+    const moreWrap=root.querySelector<HTMLElement>('.more-wrap');
+    const pageSize=Number(root.dataset.pageSize)||Infinity;
+    const updateURL=root.dataset.updateUrl==='true';
+    let value='All work', visibleLimit=pageSize;
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    function render(animate=false){
+      const matching=cards.filter(c=>value==='All work'||c.dataset.category===value);
+      const visible=matching.slice(0,visibleLimit);
+      cards.forEach(card=>{
+        const wasHidden=card.hidden;
+        const show=visible.includes(card);
+        card.hidden=!show;
+        if(show&&wasHidden&&animate&&!reduced.matches)card.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'translateY(0)'}],{duration:280,easing:'cubic-bezier(.2,.8,.2,1)'});
+      });
+      buttons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===value)));
+      if(count)count.textContent=visible.length===matching.length?matching.length+' '+(matching.length===1?'PROJECT':'PROJECTS'):'SHOWING '+visible.length+' OF '+matching.length;
+      if(moreWrap)moreWrap.hidden=visible.length>=matching.length;
+      if(more)more.setAttribute('aria-label','See more work');
+    }
+    function filter(v:string){
+      value=v;visibleLimit=pageSize;render(true);
+      if(updateURL){const url=new URL(location.href);v==='All work'?url.searchParams.delete('category'):url.searchParams.set('category',v);history.replaceState(null,'',url)}
+    }
+    buttons.forEach(btn=>btn.addEventListener('click',()=>filter(btn.dataset.filter||'All work')));
+    more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden);visibleLimit+=pageSize;render(true);const newCards=cards.filter(c=>!c.hidden&&!before.includes(c));if(newCards.length&&moreWrap?.hidden)newCards[0].querySelector('a')?.focus({preventScroll:true})});
+    const initial=updateURL?new URL(location.href).searchParams.get('category'):null;
+    if(initial&&buttons.some(b=>b.dataset.filter===initial))value=initial;
+    render();
+  });
+</script>
