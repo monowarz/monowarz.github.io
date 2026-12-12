@@ -1,10 +1,11 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Signal Field" active="Lab" image="/images/signal-field.svg" description="A playable browser prototype exploring generative line forms and interaction.">
+<Base title="Signal Field" active="Lab" image="/images/signal-field.svg" description="An interactive drawing that changes as you move.">
   <article class="shell case-study lab-case">
-    <a class="back-link mono" href="/lab/">← CREATIVE LAB</a>
-    <header class="case-header"><span class="mono section-label">LAB 01 / WEBSITE PROTOTYPE</span><h1>Signal Field<span class="accent">.</span></h1><p>Can a small gesture become a visual composition? Move across the field or change its settings to explore the answer.</p></header>
+    <a class="back-link mono" href="/lab/"><Icon name="arrow-left" size={15}/> CREATIVE LAB</a>
+    <header class="case-header"><span class="mono section-label">LAB 01 / WEBSITE PROTOTYPE</span><h1>Signal Field<span class="accent">.</span></h1><p>Move your mouse or touch the canvas to change the drawing. Try the sliders and see what you can make.</p></header>
     <section class="experiment" aria-labelledby="experiment-label">
       <div class="experiment-header"><span class="mono" id="experiment-label">SIGNAL FIELD / LIVE CANVAS</span><span class="mono"><span class="signal-dot"></span> LOCAL · NO CAMERA</span></div>
       <div class="canvas-wrap"><canvas id="field" aria-label="Interactive generative drawing. Use sliders below to adjust motion and density."></canvas><noscript><img src="/images/signal-field.svg" alt="Static preview of the generative field"/></noscript></div>
@@ -12,11 +13,11 @@ import Base from '../../layouts/Base.astro';
         <label>Density <output id="density-value">18</output><input id="density" type="range" min="4" max="36" value="18"/></label>
         <label>Distortion <output id="distortion-value">40</output><input id="distortion" type="range" min="0" max="100" value="40"/></label>
         <label>Motion <output id="motion-value">30</output><input id="motion" type="range" min="0" max="100" value="30"/></label>
-        <div class="experiment-actions"><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button><button type="button" id="save-image">Save image ↓</button></div>
+        <div class="experiment-actions"><button type="button" id="pause">Pause</button><button type="button" id="reset">Reset</button><button type="button" id="save-image">Save image <Icon name="download" size={16}/></button></div>
       </div>
       <p class="experiment-hint">Move your pointer or touch the canvas. All rendering takes place locally in your browser.</p>
     </section>
-    <div class="case-details"><aside class="case-meta"><div><span class="mono">STATUS</span><p>Working website prototype</p></div><div><span class="mono">MEDIUM</span><p>Canvas 2D / JavaScript</p></div><div><span class="mono">INPUT</span><p>Pointer, touch & sliders</p></div></aside><div class="case-story"><section><h2>The question</h2><p>How might viewer interaction change the shape of a digital artwork? This browser prototype turns movement into shifting line geometry.</p></section><section><h2>How it works</h2><p>The system draws a collection of parametric curves with phase offsets. Position and distortion modify the relationship between the curves; density changes their number. The interface does not need a camera or any external data.</p></section><section><h2>Next steps</h2><p>This demonstration was created as part of the new portfolio website. It is a starting point for developing a more personal audiovisual project, rather than a completed independent artwork.</p></section></div></div>
+    <div class="case-details"><aside class="case-meta"><div><span class="mono">STATUS</span><p>Working website prototype</p></div><div><span class="mono">MEDIUM</span><p>Canvas 2D / JavaScript</p></div><div><span class="mono">INPUT</span><p>Pointer, touch & sliders</p></div></aside><div class="case-story"><section><h2>The question</h2><p>What if the person looking at an artwork could help shape it? Signal Field is a small experiment with that idea.</p></section><section><h2>How it works</h2><p>The drawing is made of curves that change as you move. The sliders let you control how many lines appear, how much they bend and how fast they move. Everything runs in your browser, without a camera.</p></section><section><h2>Next steps</h2><p>This prototype was built for the portfolio. It is a starting point for a future audiovisual project, not a finished independent artwork.</p></section></div></div>
   </article>
 </Base>
 <script>
@@ -45,17 +46,28 @@ import Base from '../../layouts/Base.astro';
         ctx!.stroke();
       }ctx!.globalAlpha=1;
     }
-    function loop(now:number){const dt=Math.min(now-last,50);last=now;if(!paused&&visible&&document.visibilityState==='visible'){phase+=dt*.0007*(+motion.value/100);draw()}frame=requestAnimationFrame(loop)}
-    function setPaused(v:boolean){paused=v;pause.textContent=v?'Resume':'Pause';pause.setAttribute('aria-pressed',String(v));draw()}
+    function canAnimate(){return !paused&&visible&&document.visibilityState==='visible'&&+motion.value>0}
+    function syncAnimation(){
+      if(canAnimate()&&!frame){last=performance.now();frame=requestAnimationFrame(loop)}
+      else if(!canAnimate()&&frame){cancelAnimationFrame(frame);frame=0}
+    }
+    function loop(now:number){
+      frame=0;if(!canAnimate())return;
+      const dt=Math.min(now-last,50);last=now;phase+=dt*.0007*(+motion.value/100);draw();
+      frame=requestAnimationFrame(loop)
+    }
+    function setPaused(v:boolean){paused=v;pause.textContent=v?'Resume':'Pause';pause.setAttribute('aria-pressed',String(v));draw();syncAnimation()}
     const pointer=(e:PointerEvent)=>{const r=canvas.getBoundingClientRect();px=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));py=Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));draw()};
     canvas.addEventListener('pointermove',pointer);canvas.addEventListener('pointerdown',pointer);
-    for(const input of [density,distortion,motion])input.addEventListener('input',()=>{document.querySelector('#'+input.id+'-value')!.textContent=input.value;draw()});
+    for(const input of [density,distortion,motion])input.addEventListener('input',()=>{document.querySelector('#'+input.id+'-value')!.textContent=input.value;draw();syncAnimation()});
     pause.addEventListener('click',()=>setPaused(!paused));
     document.querySelector('#reset')?.addEventListener('click',()=>{density.value='18';distortion.value='40';motion.value='30';for(const input of [density,distortion,motion])document.querySelector('#'+input.id+'-value')!.textContent=input.value;phase=0;px=py=.5;setPaused(prefersReduced.matches)});
     document.querySelector('#save-image')?.addEventListener('click',()=>{const a=document.createElement('a');a.download='signal-field.png';a.href=canvas.toDataURL('image/png');a.click()});
-    new ResizeObserver(size).observe(canvas);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting}).observe(canvas);
+    new ResizeObserver(size).observe(canvas);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncAnimation()}).observe(canvas);
     prefersReduced.addEventListener('change',()=>setPaused(prefersReduced.matches));
-    size();setPaused(paused);frame=requestAnimationFrame(loop);
-    addEventListener('pagehide',()=>cancelAnimationFrame(frame),{once:true});
+    size();setPaused(paused);
+    document.addEventListener('visibilitychange',syncAnimation);
+    addEventListener('pagehide',()=>{cancelAnimationFrame(frame);frame=0});
+    addEventListener('pageshow',syncAnimation);
   }
 </script>

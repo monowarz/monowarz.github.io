@@ -46,7 +46,7 @@ const {items,limit=0,offset=0,updateURL=false}=Astro.props;
       if(updateURL){const url=new URL(location.href);v==='All work'?url.searchParams.delete('category'):url.searchParams.set('category',v);history.replaceState(null,'',url)}
     }
     buttons.forEach(btn=>btn.addEventListener('click',()=>filter(btn.dataset.filter||'All work')));
-    more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden);visibleLimit+=pageSize;render(true);const newCards=cards.filter(c=>!c.hidden&&!before.includes(c));if(newCards.length&&moreWrap?.hidden)newCards[0].querySelector('a')?.focus({preventScroll:true})});
+    more?.addEventListener('click',()=>{const before=cards.filter(c=>!c.hidden);visibleLimit+=pageSize;render(true);const newCards=cards.filter(c=>!c.hidden&&!before.includes(c));if(newCards.length&&moreWrap?.hidden)newCards[0].querySelector('a')?.focus()});
     const initial=updateURL?new URL(location.href).searchParams.get('category'):null;
     if(initial&&buttons.some(b=>b.dataset.filter===initial))value=initial;
     render();

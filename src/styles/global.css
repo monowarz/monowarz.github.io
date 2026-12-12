@@ -16,7 +16,7 @@
 
 @media(min-width:761px){.intro-grid{align-items:center}}
 
-/* V2 — Soft editorial design. Rounded geometry, warm white and restrained motion. */
+/* V2 - Soft editorial design. Rounded geometry, warm white and restrained motion. */
 :root{
  --paper:#faf9f6;--line:#dedbd4;--radius:24px;--radius-small:12px;--ease:cubic-bezier(.2,.75,.22,1);
 }
@@ -117,7 +117,7 @@ h1,h2{letter-spacing:-.057em}
 @media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}::view-transition-old(root){animation:160ms ease both fade-out}::view-transition-new(root){animation:240ms ease both fade-in}@keyframes fade-out{to{opacity:0}}@keyframes fade-in{from{opacity:0}}}
 @media(prefers-reduced-motion:reduce){.button:hover,.project-link:hover .project-art>img,.project-link:hover .design-mosaic img,.lab-cover:hover img,.art-arrow,.project-link .project-caption h3 span{transform:none}}
 
-/* V2.1 — Restore the warm editorial character of V1; retain V2's rounded media. */
+/* V2.1 - Restore the warm editorial character of V1; retain V2's rounded media. */
 :root{--paper:#f5f3ee;--line:#d8d5ce}
 .art-badge,.art-arrow{background:color-mix(in srgb,var(--paper) 95%,transparent)}
 .intro h1{font-weight:700;letter-spacing:-.067em;line-height:1.06}
@@ -147,3 +147,38 @@ h1,h2{letter-spacing:-.057em}
  .contact-slot{width:100%;margin-top:12px}
 }
 @media(max-width:360px){.intro h1{font-size:2.55rem}}
+
+/* V2.2: Consistent vector icons and accessible, unobtrusive playback controls. */
+.footer-links a,.bottom-line a,.back-link,.video-actions a,.experiment-actions button{
+ display:inline-flex;align-items:center;gap:.38em;
+}
+.footer-heading .arrow{display:inline-flex;vertical-align:.06em;line-height:1}
+.footer-heading .arrow svg{width:.78em;height:.78em;min-width:24px;min-height:24px}
+.footer-links svg,.bottom-line svg,.back-link svg,.inline-link svg,.video-caption svg,.contact-email svg,.contact-arrow svg,.next-arrow svg{flex:none;vertical-align:middle}
+.contact-email>a svg{width:.72em;height:.72em}
+.next-arrow{display:inline-flex;flex:none}
+.next-arrow svg{width:clamp(26px,3.4vw,50px);height:auto}
+.video-trigger .play-button{
+ display:grid;place-items:center;position:relative;padding:0;box-sizing:border-box;
+ width:clamp(56px,6vw,80px);height:clamp(56px,6vw,80px);border:1px solid #ffffff9c;
+ color:white;background:#181818bd;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+ box-shadow:0 6px 30px #0004;transition:background .23s var(--ease),color .23s var(--ease),transform .23s var(--ease);
+}
+.play-button svg{width:clamp(30px,2.8vw,38px);height:clamp(30px,2.8vw,38px);transform:translateX(1px);display:block}
+.vertical-video .play-button svg{width:27px;height:27px}
+.video-trigger:is(:hover,:focus-visible) .play-button{background:var(--paper);color:var(--ink);transform:scale(1.05)}
+.video-trigger:focus-visible{outline-offset:-4px}
+.vertical-video .play-button{width:54px;height:54px}
+.video-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.close-player{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:6px 0;color:var(--muted);font-size:inherit;line-height:1.4;text-decoration:underline;text-underline-offset:3px}
+.close-player:hover{color:var(--orange-text)}
+.video-caption>span{min-width:0;overflow-wrap:anywhere}
+.vertical-video .video-actions{gap:7px}
+@media(max-width:760px){
+ .footer-heading .arrow svg{min-width:22px;min-height:22px}
+ .video-trigger .play-button{width:56px;height:56px}
+ .vertical-video .play-button{width:48px;height:48px}
+ .video-actions{gap:8px}
+ .contact-email>a{max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){.video-trigger:is(:hover,:focus-visible) .play-button{transform:none}}

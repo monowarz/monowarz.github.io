@@ -1,27 +1,58 @@
 ---
+import Icon from './Icon.astro';
 const {id,poster,title,vertical=false}=Astro.props as {id:string,poster:string,title:string,vertical?:boolean};
+const youtube='https://www.youtube.com/watch?v='+id;
 ---
-<div class:list={['video-shell',vertical&&'vertical-video']}>
+<div class:list={['video-shell',vertical&&'vertical-video']} data-video-shell>
   <div class="video-frame">
     <button class="video-trigger" type="button" data-video={id} data-title={title} aria-label={'Play '+title}>
-      <img src={poster} alt={'Poster for '+title} loading="lazy"/>
-      <span class="play-button" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 4.8v14.4L20 12Z"/></svg></span>
-      <span class="video-label mono">PLAY VIDEO</span>
+      <img src={poster} alt={'Poster for '+title} loading="lazy" decoding="async"/>
+      <span class="play-button" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M9 5.5a1 1 0 0 0-1.5.86v11.28a1 1 0 0 0 1.5.86l9.2-5.64a1 1 0 0 0 0-1.72Z"/></svg>
+      </span>
     </button>
   </div>
-  <div class="video-caption"><span>{title}</span><a href={'https://www.youtube.com/watch?v='+id} target="_blank" rel="noopener noreferrer">YouTube ↗</a></div>
+  <div class="video-caption">
+    <span>{title}</span>
+    <div class="video-actions">
+      <button type="button" class="close-player" hidden><Icon name="close" size={15}/> Close player</button>
+      <a href={youtube} target="_blank" rel="noopener noreferrer">YouTube <Icon name="arrow-up" size={15}/></a>
+    </div>
+  </div>
 </div>
 <script>
-  document.querySelectorAll<HTMLButtonElement>('.video-trigger').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const id=btn.dataset.video;
+  let active: {shell:HTMLElement; trigger:HTMLButtonElement; iframe:HTMLIFrameElement; close:HTMLButtonElement}|null=null;
+  function stopPlayer(restoreFocus=false){
+    if(!active)return;
+    const {shell,trigger,iframe,close}=active;
+    iframe.replaceWith(trigger);
+    close.hidden=true;
+    shell.classList.remove('is-playing');
+    active=null;
+    if(restoreFocus)trigger.focus();
+  }
+  for(const shell of document.querySelectorAll<HTMLElement>('[data-video-shell]')){
+    const trigger=shell.querySelector<HTMLButtonElement>('.video-trigger');
+    const close=shell.querySelector<HTMLButtonElement>('.close-player');
+    if(!trigger||!close)continue;
+    trigger.addEventListener('click',()=>{
+      const id=trigger.dataset.video;
       if(!id||!/^[-\w]{11}$/.test(id))return;
+      stopPlayer();
       const iframe=document.createElement('iframe');
       iframe.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
-      iframe.title=btn.dataset.title||'Video player';
+      iframe.title=trigger.dataset.title||'Video player';
       iframe.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen=true;iframe.referrerPolicy='strict-origin-when-cross-origin';
-      btn.replaceWith(iframe);iframe.focus();
-    })
-  })
+      iframe.allowFullscreen=true;
+      iframe.referrerPolicy='strict-origin-when-cross-origin';
+      trigger.replaceWith(iframe);
+      close.hidden=false;
+      shell.classList.add('is-playing');
+      active={shell,trigger,iframe,close};
+      // Focus a local control so the visitor can close the player even if YouTube is blocked.
+      close.focus({preventScroll:true});
+    });
+    close.addEventListener('click',()=>stopPlayer(true));
+  }
+  window.addEventListener('pagehide',()=>stopPlayer());
 </script>

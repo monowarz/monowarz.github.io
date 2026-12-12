@@ -19,44 +19,44 @@ export const projects: Project[] = [
   {
     slug:'control-z', title:'Control Z', category:'Film', kind:'Narrative short film', year:'2025',
     cover:'/images/video-0.webp', alt:'Control Z title over a red and black image of a character at a desk',
-    description:'An original short film exploring digital identity and the consequences of our choices.',
+    description:'A short film about digital identity and the choices we make.',
     role:'Director · Cinematographer · Lead editor', context:'Franklin & Marshall College',
     featured:true, preview:'/previews/control-z.mp4', videos:[video(0,'Control Z')],
     sections:[
-      {title:'The idea',text:'Control Z explores digital identity and consequence through narrative film. The project moves from an original story concept to a complete audiovisual work.'},
-      {title:'From storyboard to screen',text:'I developed storyboards, composed the visual language and directed a crew of three and cast of five. I also led the edit, color grading, sound design and visual effects.'},
-      {title:'Creative practice',text:'The project brings together my interest in digital culture with the craft of filmmaking, from production decisions to the rhythm and tone of the final cut.'}
+      {title:'The idea',text:'Control Z is a story about digital identity and how our choices can catch up with us.'},
+      {title:'From storyboard to screen',text:'I drew the storyboards, planned how the film would look, and directed a crew of three and a cast of five. I also led the editing, color grading, sound design and visual effects.'},
+      {title:'Creative practice',text:'This film gave me a chance to bring my interest in digital culture onto the screen, and to shape the story through editing and sound.'}
     ]
   },
   {
     slug:'spin', title:'SPIN', category:'Film', kind:'Structural short film',
     cover:'/images/video-3.webp', alt:'SPIN typography surrounded by interlaced white lines on black',
-    description:'An exploration of structural filmmaking and the expressive possibilities of repeated visual form.',
+    description:'An experimental short film built around repetition, movement and rhythm.',
     role:'Filmmaker',context:'Franklin & Marshall College', featured:true, videos:[video(3,'SPIN')],
-    sections:[{title:'The format',text:'An experimental work that approaches film through structure rather than a conventional narrative. Watch the film to experience its formal rhythms and repetition.'}]
+    sections:[{title:'The format',text:'Instead of telling a conventional story, SPIN uses repeated shapes and patterns to create its own rhythm.'}]
   },
   {
     slug:'the-silent-visitor', title:'The Silent Visitor', category:'Film', kind:'Lighting & narrative study',
     cover:'/images/video-2.webp', alt:'A figure illuminated in contrasting orange and blue light',
-    description:'A lighting exercise reimagined as a short film with dreamlike narrative pacing.',
+    description:'A lighting exercise that became a dreamlike short film.',
     role:'Director · Editor',context:'Franklin & Marshall College', featured:true, videos:[video(2,'The Silent Visitor')],
-    sections:[{title:'The experiment',text:'Originally shot as a technical lighting exercise, the footage was recut and scored to give it narrative context and a cinematic sense of pacing.'},{title:'The craft',text:'This piece investigates how lighting, editing and sound can transform a technical study into something atmospheric and expressive.'}]
+    sections:[{title:'The experiment',text:'This started as a lighting exercise. I cut the footage again and added music to turn it into a short film with a story of its own.'},{title:'The craft',text:'I wanted to see how much of a story could be told through lighting, editing and sound.'}]
   },
   {
     slug:'nonprofit-visual-identities',title:'Design for social impact', category:'Design',kind:'Branding & social media',
     cover:'/images/design-4.webp',alt:'A collection of social campaign designs around a geometric brand mark',
-    description:'A selection of branding and social graphics created for nonprofit organizations.',
+    description:'Brand identities and social media designs for nonprofit organizations.',
     role:'Graphic designer',context:'Selected design work',featured:true,
     external:[{label:'Full design collection on Behance',url:'https://www.behance.net/gallery/252985461/Branding-Social-Media-Design-for-Nonprofit-Org(s)'}],
-    sections:[{title:'The work',text:'A collection of visual communication across nonprofit contexts, connecting brand systems with campaign messaging and platform-specific design.'},{title:'The approach',text:'The goal is to communicate clearly while retaining a recognizable visual identity across different formats. The full collection on Behance contains additional examples.'}]
+    sections:[{title:'The work',text:'These are some of the logos, campaign graphics and social media posts I designed for nonprofits.'},{title:'The approach',text:'I wanted each design to feel familiar across different platforms while keeping the message easy to understand. There are more examples on Behance.'}]
   },
   {
     slug:'short-form-stories',title:'Short-form stories',category:'Branded content',kind:'Vertical video collection',
     cover:'/images/video-6.webp',alt:'STEM Guru vertical video cover showing participants in a STEM program',
-    description:'Selected vertical edits spanning professional communications, personal content and an independent Duolingo-inspired reel.',
+    description:'A mix of short videos for organizations, personal projects and a Duolingo-inspired reel.',
     role:'Video production · Editing',context:'Professional & personal projects', featured:true,
     videos:[video(4,'Intern introduction',true),video(5,'Duolingo-inspired reel (personal project)',true),video(6,'STEM Guru',true),video(7,'A day in life',true)],
-    sections:[{title:'The format',text:'A collection of short-form work designed for mobile viewing. Each piece uses a different approach to pacing, visual storytelling and audience attention.'},{title:'A note on the collection',text:'The Duolingo-inspired reel is a personal creative exercise, not commissioned client work. Other clips are grouped here as selected content; project-specific credits can be added as their details are confirmed.'}]
+    sections:[{title:'The format',text:'These videos were made for phones, with different approaches to pacing, framing and storytelling.'},{title:'A note on the collection',text:'The Duolingo-inspired reel was a personal project, not commissioned work.'}]
   },
   {
     slug:'study-abroad-design',title:'Study abroad campaigns',category:'Design',kind:'Campaign graphics',
@@ -64,14 +64,14 @@ export const projects: Project[] = [
     description:'A collection of social media designs for study-abroad programs.',
     role:'Graphic designer',context:'Selected design work',featured:true,
     external:[{label:'View the full project on Behance',url:'https://www.behance.net/gallery/252908663/Social-Media-Design-for-Study-Abroad-Programs'}],
-    sections:[{title:'The work',text:'A collection of promotional and informational designs for study-abroad audiences. The presentation explores the relationship between visual hierarchy, illustration and brand communication.'}]
+    sections:[{title:'The work',text:'I designed promotional and informational graphics for students considering study abroad, using illustration and clear layouts to help communicate the details.'}]
   },
   {
     slug:'the-sun-on-the-wall',title:'The Sun on the Wall',category:'Film',kind:'Personal documentary-style video',
     cover:'/images/video-1.webp',alt:'The Sun on the Wall thumbnail with a group of children and Monowar',
-    description:'A personal cinematic reflection on summer experiences and learning.',
+    description:'A short video about my summer experiences and what I learned along the way.',
     role:'Video creator',context:'Personal project', videos:[video(1,'My Summer Experience & Learning')],
-    sections:[{title:'The story',text:'A personal reflection presented through a cinematic video. This piece records experiences and learning through moving images.'}]
+    sections:[{title:'The story',text:'I made this video to look back on the people, moments and lessons from my summer.'}]
   },
   {
     slug:'multi-brand-design',title:'Multi-brand design',category:'Design',kind:'Social design collection',
@@ -79,14 +79,14 @@ export const projects: Project[] = [
     description:'A collection of social media graphics created across different brand identities.',
     role:'Graphic designer',context:'Selected design work',
     external:[{label:'View the full collection on Behance',url:'https://www.behance.net/gallery/252861887/Multi-Brand-Social-Media-Design-Collection'}],
-    sections:[{title:'The work',text:'A selection of designs across different visual systems, showing versatility in typography, layout and campaign communication.'}]
+    sections:[{title:'The work',text:'A collection of social media graphics I made for different brands, each with its own look and style.'}]
   },
   {
     slug:'sincero',title:'Sincero',category:'Design',kind:'Visual identity',
     cover:'/images/design-1.webp',alt:'Sincero logo displayed on a dark poster mockup',
-    description:'A visual identity concept presented through a logo and environmental mockup.',
+    description:'A logo and identity concept for Sincero, shown in a real-world mockup.',
     role:'Graphic designer',context:'Selected design work',
-    sections:[{title:'Identity study',text:'The image shows the identity in a physical context, exploring how a compact symbol and wordmark might function together.'}]
+    sections:[{title:'Identity study',text:'The mockup shows how the Sincero symbol and wordmark could look together on a physical sign.'}]
   }
 ];
 export const categories = ['All work','Film','Branded content','Design'] as const;
@@ -95,10 +95,10 @@ export const categories = ['All work','Film','Branded content','Design'] as cons
 export const designCollection: Project = {
   slug:'graphic-design', title:'Graphic design collection', category:'Design', kind:'Branding & campaign graphics',
   cover:'/images/design-4.webp', alt:'Selected nonprofit, brand and campaign graphic design artwork',
-  description:'Four selected projects exploring visual identity, campaign design and communication.',
+  description:'Four projects from my branding and graphic design work.',
   role:'Graphic designer', context:'Selected design work',
   collection:['nonprofit-visual-identities','study-abroad-design','multi-brand-design','sincero'],
-  sections:[{title:'Across identities and campaigns', text:'A collection of work across different visual systems and audiences. Explore each project for its individual artwork and context.'}]
+  sections:[{title:'Across identities and campaigns', text:'These projects span branding, nonprofit campaigns and social media. Open any one to see more of the work.'}]
 };
 export const allProjects = [...projects, designCollection];
 export const homeProjects = projects.filter(p=>p.category!=='Design');

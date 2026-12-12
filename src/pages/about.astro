@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import {links} from '../data/projects';
 import {experience,honors} from '../data/experience';
@@ -7,14 +8,14 @@ import {experience,honors} from '../data/experience';
   <section class="shell page-intro about-intro">
     <div class="mono section-label">03 / ABOUT ME</div>
     <h1>Artist by instinct.<br/>Technologist by curiosity<span class="accent">.</span></h1>
-    <div class="bio-grid"><figure class="bio-photo"><img src="/images/portrait.webp" alt="Monowar operating a camera against a yellow background"/><figcaption class="mono">MOHTASHIM MONOWAR · BEHIND THE CAMERA</figcaption></figure><div class="bio-text"><p class="lead">I started with a pencil, moved to a design file, learned to write code, and eventually found my way behind a camera.</p><p>I'm a filmmaker and multidisciplinary creative from Bangladesh, now studying Film & Media at Franklin & Marshall College in Lancaster, Pennsylvania. My work brings together visual storytelling, design and a curiosity about technology.</p><p>I'm interested in how creative ideas become experiences that people don't just watch, but participate in.</p><a class="button primary" href={links.resume} target="_blank" rel="noopener noreferrer">View my résumé ↗</a></div></div>
+    <div class="bio-grid"><figure class="bio-photo"><img src="/images/portrait.webp" alt="Monowar operating a camera against a yellow background"/><figcaption class="mono">MOHTASHIM MONOWAR · BEHIND THE CAMERA</figcaption></figure><div class="bio-text"><p class="lead">I started with a pencil, moved to a design file, learned to write code, and eventually found my way behind a camera.</p><p>I'm a filmmaker and multidisciplinary creative from Bangladesh, now studying Film & Media at Franklin & Marshall College in Lancaster, Pennsylvania. I enjoy making films, designing things and finding ways to bring technology into both.</p><p>I'm interested in how creative ideas become experiences that people don't just watch, but participate in.</p><a class="button primary" href={links.resume} target="_blank" rel="noopener noreferrer">View my résumé <Icon name="arrow-up" size={17}/></a></div></div>
   </section>
   <section class="shell journey">
     <div class="section-head"><div><span class="mono section-label">THE JOURNEY</span><h2>Three threads<span class="accent">.</span></h2></div></div>
     <div class="journey-grid">
-      <article><span class="mono">01 / THE ARTIST</span><h3>Images first.</h3><p>Drawing and art competitions led me to graphic design, where I began turning ideas into visual identities and communication.</p></article>
-      <article><span class="mono">02 / THE BUILDER</span><h3>Ideas into action.</h3><p>Programming, open source and entrepreneurship taught me to build, experiment and bring people together around meaningful projects.</p></article>
-      <article><span class="mono">03 / THE STORYTELLER</span><h3>Stories in motion.</h3><p>Film gave those interests a shared language. I'm now exploring how cinema, design and technology can complement each other.</p></article>
+      <article><span class="mono">01 / THE ARTIST</span><h3>Images first.</h3><p>I grew up drawing and taking part in art competitions. Graphic design was the next step, and it became a way to turn ideas into something people could see.</p></article>
+      <article><span class="mono">02 / THE BUILDER</span><h3>Ideas into action.</h3><p>Learning to code, working on open-source projects and starting community initiatives taught me how to build things with other people.</p></article>
+      <article><span class="mono">03 / THE STORYTELLER</span><h3>Stories in motion.</h3><p>Studying film felt like finding the right home for those interests. Now I want to see how cinema, design and technology can work together.</p></article>
     </div>
   </section>
   <section class="shell experience">

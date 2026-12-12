@@ -1,15 +1,16 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Creative lab" active="Lab" description="A space for interactive media, creative coding and artistic experiments.">
-  <section class="shell page-intro"><span class="mono section-label">02 / THE LAB</span><h1>Ideas in motion<span class="accent">.</span></h1><p>Exploring how code, images, sound and interaction can become creative experiences. A space for prototypes, tests and questions.</p></section>
+  <section class="shell page-intro"><span class="mono section-label">02 / THE LAB</span><h1>Ideas in motion<span class="accent">.</span></h1><p>A space to play with code, images, sound and interaction. Some of these ideas are prototypes, and others are still taking shape.</p></section>
   <section class="shell lab-index">
-    <article class="lab-project"><a href="/lab/signal-field/" class="lab-art"><img src="/images/signal-field.svg" alt="Interlaced orange and white generative waveforms"/><span class="art-arrow" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M8 6h10v10"/></svg></span></a><div><span class="mono status"><span class="signal-dot"></span> INTERACTIVE WEBSITE PROTOTYPE</span><h2>Signal Field</h2><p>An interactive generative drawing that responds to the viewer's movement. A small, playable exploration of creative coding.</p><a class="inline-link" href="/lab/signal-field/">Try the experiment ↗</a></div></article>
+    <article class="lab-project"><a href="/lab/signal-field/" class="lab-art"><img src="/images/signal-field.svg" alt="Interlaced orange and white generative waveforms"/><span class="art-arrow" aria-hidden="true"><Icon name="arrow-up" size={22}/></span></a><div><span class="mono status"><span class="signal-dot"></span> INTERACTIVE WEBSITE PROTOTYPE</span><h2>Signal Field</h2><p>Move your cursor or touch the screen and see how the drawing changes.</p><a class="inline-link" href="/lab/signal-field/">Try the experiment <Icon name="arrow-up" size={17}/></a></div></article>
     <div class="section-head"><div><span class="mono section-label">IN THE SKETCHBOOK</span><h2>Future concepts<span class="accent">.</span></h2></div></div>
-    <p class="concept-note">The following are proposed directions, not completed artworks or commissioned projects. The illustrations are concept graphics.</p>
+    <p class="concept-note">These are ideas for future projects, not finished or commissioned work.</p>
     <div class="concept-grid">
       <article><img src="/images/between-us.svg" alt="Two interwoven fields of geometric ellipses"/><span class="mono">CONCEPT / INTERACTIVE ART</span><h3>Between Us</h3><p>What happens when the distance between two people becomes an input for an audiovisual experience?</p></article>
-      <article><img src="/images/frequency.svg" alt="Abstract bars of varying height suggesting a sound waveform"/><span class="mono">CONCEPT / EXPERIMENTAL CAMPAIGN</span><h3>Frequency</h3><p>An original speculative visual identity and moving-image campaign shaped by sound.</p></article>
+      <article><img src="/images/frequency.svg" alt="Abstract bars of varying height suggesting a sound waveform"/><span class="mono">CONCEPT / EXPERIMENTAL CAMPAIGN</span><h3>Frequency</h3><p>An idea for a visual identity and motion campaign that changes with sound.</p></article>
     </div>
   </section>
 </Base>

@@ -1,6 +1,7 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" noindex={true}>
-  <section class="shell page-intro error-page"><span class="mono section-label">404 / OUTTAKE</span><h1>This didn't make<br/>the final cut<span class="accent">.</span></h1><p>The page you're looking for may have moved or no longer exists.</p><a class="button primary" href="/work/">Return to selected work ↗</a></section>
+  <section class="shell page-intro error-page"><span class="mono section-label">404 / OUTTAKE</span><h1>This didn't make<br/>the final cut<span class="accent">.</span></h1><p>The page you're looking for may have moved or no longer exists.</p><a class="button primary" href="/work/">Return to selected work <Icon name="arrow-up" size={17}/></a></section>
 </Base>

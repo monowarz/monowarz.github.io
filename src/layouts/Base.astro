@@ -3,7 +3,7 @@ import '../styles/global.css';
 import {links} from '../data/projects';
 import Icon from '../components/Icon.astro';
 interface Props { title:string; description?:string; image?:string; active?:string; noindex?:boolean }
-const {title,description='Mohtashim Monowar — filmmaker and multidisciplinary creative exploring film, design and technology.',image='/images/video-0.webp',active='',noindex=false}=Astro.props;
+const {title,description='Mohtashim Monowar. Filmmaker, designer and curious technologist.',image='/images/video-0.webp',active='',noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
 const socialImage=new URL(image,Astro.site);
 const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch','/contact/']];
@@ -17,17 +17,28 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <meta name="theme-color" content="#f5f3ee"/>
   {noindex&&<meta name="robots" content="noindex"/>}
-  <title>{title} — Mohtashim Monowar</title>
+  <title>{title} | Mohtashim Monowar</title>
   <link rel="canonical" href={canonical}/>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
   <meta property="og:type" content="website"/>
-  <meta property="og:title" content={title+' — Mohtashim Monowar'}/>
+  <meta property="og:title" content={title+' | Mohtashim Monowar'}/>
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical}/>
   <meta property="og:image" content={socialImage}/>
   <meta name="twitter:card" content="summary_large_image"/>
   <link rel="preload" href="/fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin/>
-<noscript><style>@media(max-width:760px){.site-header nav{display:flex;position:static;padding:0;flex-direction:row;gap:10px;border:none;visibility:visible;opacity:1;transform:none;pointer-events:auto;flex-wrap:wrap}.site-header nav a{font-size:.75rem;padding:0;border:none}.site-header nav .contact-slot{width:auto;margin:0}.menu-toggle{display:none}.header-inner{flex-wrap:wrap;height:auto;padding-block:15px}}</style></noscript>
+<noscript><style>
+.filter-bar,.copy-email,.experiment-controls,.play-button{display:none!important}
+.video-trigger{pointer-events:none}
+@media(max-width:760px){
+ .site-header nav{display:flex!important;position:static!important;flex-direction:row!important;gap:8px!important;padding:0!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;flex-wrap:wrap!important;box-shadow:none!important;border:0!important;flex-basis:100%!important}
+ .site-header nav a{font-size:.75rem!important;padding:5px 0!important;border:0!important}
+ .site-header nav .contact-slot{width:auto!important;margin:0!important}
+ .site-header nav a.nav-contact{width:auto!important;min-width:0!important;height:34px!important;padding:0 10px!important}
+ .menu-toggle{display:none!important}
+ .header-inner{flex-wrap:wrap!important;height:auto!important;padding-block:13px!important}
+}
+</style></noscript>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -44,10 +55,10 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
   <main id="main" tabindex="-1"><slot/></main>
   <footer>
     <div class="shell footer-inner">
-       <div><p class="mono footer-kicker"><span class="signal-dot"></span> OPEN TO CREATIVE CONVERSATIONS</p><a class="footer-heading" href="/contact/">Let's make<br/> something<span>.</span> <span class="arrow">↗</span></a></div>
-       <div class="footer-links"><a href={'mailto:'+links.email}>Email ↗</a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={links.behance} target="_blank" rel="noopener noreferrer">Behance ↗</a><a href={links.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a></div>
+       <div><p class="mono footer-kicker"><span class="signal-dot"></span> OPEN TO CREATIVE CONVERSATIONS</p><a class="footer-heading" href="/contact/">Let's make<br/> something<span>.</span> <span class="arrow"><Icon name="arrow-up" size={24}/></span></a></div>
+       <div class="footer-links"><a href={'mailto:'+links.email}>Email <Icon name="arrow-up" size={17}/></a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="arrow-up" size={17}/></a><a href={links.behance} target="_blank" rel="noopener noreferrer">Behance <Icon name="arrow-up" size={17}/></a><a href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Icon name="arrow-up" size={17}/></a></div>
     </div>
-    <div class="shell bottom-line"><span>© {new Date().getFullYear()} MOHTASHIM MONOWAR</span><span>MADE WITH INTENTION · BUILT FOR THE WEB</span><a href="#main">BACK TO TOP ↑</a></div>
+    <div class="shell bottom-line"><span>© {new Date().getFullYear()} MOHTASHIM MONOWAR</span><span>MADE WITH INTENTION · BUILT FOR THE WEB</span><a href="#main">BACK TO TOP <Icon name="arrow-top" size={14}/></a></div>
   </footer>
   <script>
     import '../scripts/featured-preview';
@@ -58,6 +69,10 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
     menu?.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')==='true';menu.setAttribute('aria-expanded',String(!open));nav?.classList.toggle('open',!open)});
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu?.getAttribute('aria-expanded')==='true'){close();menu?.focus()}});
     nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+    document.addEventListener('pointerdown',e=>{
+      if(menu?.getAttribute('aria-expanded')==='true'&&e.target instanceof Node&&!menu.contains(e.target)&&!nav?.contains(e.target))close();
+    });
+    window.addEventListener('pageshow',close);
     const mq=window.matchMedia('(min-width: 761px)');mq.addEventListener('change',close);
   </script>
 </body>

@@ -1,4 +1,5 @@
 ---
+import Icon from '../components/Icon.astro';
 import Base from '../layouts/Base.astro';
 import {links} from '../data/projects';
 ---
@@ -6,9 +7,9 @@ import {links} from '../data/projects';
   <section class="shell contact-page">
     <div class="mono section-label"><span class="signal-dot"></span> 04 / GET IN TOUCH</div>
     <h1>Let's make<br/>something<span class="accent">.</span></h1>
-    <p class="lead">I'm interested in creative collaborations, filmmaking opportunities and exploring what comes next in art and technology.</p>
-    <div class="contact-email"><span class="mono">WRITE TO ME</span><a href={'mailto:'+links.email}>{links.email} ↗</a><button class="button outline copy-email" type="button" data-email={links.email}>Copy email address</button><span id="copy-status" class="mono" aria-live="polite"></span></div>
-    <div class="contact-links">{[['LinkedIn',links.linkedin,'Professional updates & connections'],['Behance',links.behance,'Design collections'],['GitHub',links.github,'Code & technical projects'],['Résumé',links.resume,'Selected professional experience']].map(([label,url,detail])=><a href={url} target="_blank" rel="noopener noreferrer"><div><h3>{label}</h3><p>{detail}</p></div><span aria-hidden="true">↗</span></a>)}</div>
+    <p class="lead">Have a film, design project or creative idea in mind? I'd love to hear about it.</p>
+    <div class="contact-email"><span class="mono">WRITE TO ME</span><a href={'mailto:'+links.email}>{links.email} <Icon name="arrow-up" size={17}/></a><button class="button outline copy-email" type="button" data-email={links.email}>Copy email address</button><span id="copy-status" class="mono" aria-live="polite"></span></div>
+    <div class="contact-links">{[['LinkedIn',links.linkedin,'Work and updates'],['Behance',links.behance,'Design collections'],['GitHub',links.github,'Code and experiments'],['Résumé',links.resume,'My experience and education']].map(([label,url,detail])=><a href={url} target="_blank" rel="noopener noreferrer"><div><h3>{label}</h3><p>{detail}</p></div><span class="contact-arrow"><Icon name="arrow-up" size={24}/></span></a>)}</div>
   </section>
 </Base>
 <script>

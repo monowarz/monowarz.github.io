@@ -1,4 +1,5 @@
 ---
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import ProjectBrowser from '../../components/ProjectBrowser.astro';
 import {projects} from '../../data/projects';
@@ -7,10 +8,10 @@ import {projects} from '../../data/projects';
   <section class="shell page-intro">
     <div class="mono section-label">01 / PORTFOLIO</div>
     <h1>Selected work<span class="accent">.</span></h1>
-    <p>Stories, visual systems and ideas brought to life across film, design and digital media.</p>
+    <p>A collection of my films, design projects and short-form videos.</p>
   </section>
   <section class="shell works-list">
     <ProjectBrowser items={projects} updateURL={true}/>
   </section>
-  <section class="shell crosslink"><h2>Looking for experiments?</h2><a class="inline-link" href="/lab/">Visit the creative lab ↗</a></section>
+  <section class="shell crosslink"><h2>Looking for experiments?</h2><a class="inline-link" href="/lab/">Visit the creative lab <Icon name="arrow-up" size={17}/></a></section>
 </Base>
