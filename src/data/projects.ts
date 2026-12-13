@@ -1,11 +1,17 @@
 import media from './legacy-media.json';
 
 export type Category = 'Film' | 'Branded content' | 'Design';
+export type GalleryImage = {src:string;alt:string;caption?:string};
+export type CaseStudyDetails = {
+  brief?:string; contribution?:string; tools?:string[]; process?:string; outcome?:string;
+  credits?:{role:string;name:string}[];
+};
 export type Project = {
   slug: string; title: string; category: Category; kind: string; year?: string;
   cover: string; alt: string; description: string; role: string; context: string;
   sections: {title:string; text:string}[]; videos?: {id:string; poster:string; title:string; vertical?:boolean}[];
   external?: {label:string; url:string}[]; featured?: boolean; preview?: string; collection?: string[]; spotlight?: boolean;
+  caseStudy?:CaseStudyDetails; gallery?:GalleryImage[]; behindTheScenes?:GalleryImage[];
 };
 const video = (i:number,title:string,vertical=false) => ({id:media.videos[i]['data-embed'],poster:'/images/video-'+i+'.webp',title,vertical});
 export const links = {

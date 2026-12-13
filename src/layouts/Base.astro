@@ -2,11 +2,16 @@
 import '../styles/global.css';
 import {links} from '../data/projects';
 import Icon from '../components/Icon.astro';
+import {siteSettings} from '../data/site';
+import {getCollection} from 'astro:content';
 interface Props { title:string; description?:string; image?:string; active?:string; noindex?:boolean }
-const {title,description='Mohtashim Monowar. Filmmaker, designer and curious technologist.',image='/images/video-0.webp',active='',noindex=false}=Astro.props;
+const {title,description='Mohtashim Monowar. Filmmaker, designer and curious technologist.',image='/images/social-card.jpg',active='',noindex=false}=Astro.props;
 const canonical=new URL(Astro.url.pathname,Astro.site);
-const socialImage=new URL(image,Astro.site);
-const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch','/contact/']];
+const socialImage=new URL(/\.svg$/i.test(image)?'/images/social-card.jpg':image,Astro.site);
+const notes=await getCollection('notes',({data})=>!data.draft&&data.date<=new Date());
+const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],...(notes.length?[['Field Notes','/field-notes/']]:[]),['Get in touch','/contact/']];
+const analyticsToken=siteSettings.analyticsToken.trim();
+const analyticsEnabled=import.meta.env.PROD&&/^[a-zA-Z0-9_-]{16,128}$/.test(analyticsToken);
 ---
 <!doctype html>
 <html lang="en">
@@ -16,6 +21,14 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
   <meta name="description" content={description}/>
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <meta name="theme-color" content="#f5f3ee"/>
+  <script is:inline>
+    try {
+      if(localStorage.getItem('monowar-theme')==='dark'){
+        document.documentElement.dataset.theme='dark';
+        document.querySelector('meta[name="theme-color"]').content='#1c1c1b';
+      }
+    } catch {}
+  </script>
   {noindex&&<meta name="robots" content="noindex"/>}
   <title>{title} | Mohtashim Monowar</title>
   <link rel="canonical" href={canonical}/>
@@ -25,10 +38,14 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
   <meta property="og:description" content={description}/>
   <meta property="og:url" content={canonical}/>
   <meta property="og:image" content={socialImage}/>
+  {socialImage.pathname==="/images/social-card.jpg"&&<><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="Mohtashim Monowar: film, design and creative technology"/><meta name="twitter:image:alt" content="Mohtashim Monowar: film, design and creative technology"/></>}
   <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content={title+' | Mohtashim Monowar'}/>
+  <meta name="twitter:description" content={description}/>
+  <meta name="twitter:image" content={socialImage}/>
   <link rel="preload" href="/fonts/SpaceGrotesk_700Bold.woff" as="font" type="font/woff" crossorigin/>
 <noscript><style>
-.filter-bar,.copy-email,.experiment-controls,.play-button{display:none!important}
+.filter-bar,.copy-email,.experiment-controls,.play-button,.theme-toggle{display:none!important}
 .video-trigger{pointer-events:none}
 @media(max-width:760px){
  .site-header nav{display:flex!important;position:static!important;flex-direction:row!important;gap:8px!important;padding:0!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;flex-wrap:wrap!important;box-shadow:none!important;border:0!important;flex-basis:100%!important}
@@ -50,19 +67,36 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
       <nav id="site-nav" aria-label="Main navigation">
         {nav.map(([label,href])=>href==='/contact/'?<div class="contact-slot"><a href={href} aria-current={active==='Contact'?'page':undefined} class="nav-contact"><span>Get in touch</span><span class="contact-sparkle"><Icon name="sparkle" size={20}/></span></a></div>:<a href={href} aria-current={active===label?'page':undefined} class:list={[active===label&&'active']}>{label}</a>)}
       </nav>
+      <button type="button" class="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false"><span class="theme-moon"><Icon name="moon" size={18}/></span><span class="theme-sun" hidden><Icon name="sun" size={18}/></span></button>
     </div>
   </header>
   <main id="main" tabindex="-1"><slot/></main>
   <footer>
     <div class="shell footer-inner">
-       <div><p class="mono footer-kicker"><span class="signal-dot"></span> OPEN TO CREATIVE CONVERSATIONS</p><a class="footer-heading" href="/contact/">Let's make<br/> something<span>.</span> <span class="arrow"><Icon name="arrow-up" size={24}/></span></a></div>
+       <div><p class="mono footer-kicker"><span class="signal-dot"></span> GET IN TOUCH</p><a class="footer-heading" href="/contact/">Let's make<br/> something<span>.</span> <span class="arrow"><Icon name="arrow-up" size={24}/></span></a><p class="footer-availability">{siteSettings.availability}</p></div>
        <div class="footer-links"><a href={'mailto:'+links.email}>Email <Icon name="arrow-up" size={17}/></a><a href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Icon name="arrow-up" size={17}/></a><a href={links.behance} target="_blank" rel="noopener noreferrer">Behance <Icon name="arrow-up" size={17}/></a><a href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Icon name="arrow-up" size={17}/></a></div>
     </div>
-    <div class="shell bottom-line"><span>© {new Date().getFullYear()} MOHTASHIM MONOWAR</span><span>MADE WITH INTENTION · BUILT FOR THE WEB</span><a href="#main">BACK TO TOP <Icon name="arrow-top" size={14}/></a></div>
+    <div class="shell bottom-line"><span>© {new Date().getFullYear()} MOHTASHIM MONOWAR</span>{analyticsEnabled?<a class="privacy-link" href="/privacy/">Privacy</a>:<span>MADE WITH INTENTION · BUILT FOR THE WEB</span>}<a href="#main">BACK TO TOP <Icon name="arrow-top" size={14}/></a></div>
   </footer>
   <script>
     import '../scripts/featured-preview';
     import '../scripts/motion';
+    const themeButton=document.querySelector<HTMLButtonElement>('.theme-toggle');
+    const syncTheme=()=>{
+      const dark=document.documentElement.dataset.theme==='dark';
+      themeButton?.setAttribute('aria-pressed',String(dark));
+      themeButton?.setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');
+      themeButton?.querySelector<HTMLElement>('.theme-sun')?.toggleAttribute('hidden',!dark);
+      themeButton?.querySelector<HTMLElement>('.theme-moon')?.toggleAttribute('hidden',dark);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#1c1c1b':'#f5f3ee');
+    };
+    syncTheme();
+    themeButton?.addEventListener('click',()=>{
+      const dark=document.documentElement.dataset.theme!=='dark';
+      document.documentElement.dataset.theme=dark?'dark':'light';
+      try{localStorage.setItem('monowar-theme',dark?'dark':'light')}catch{}
+      syncTheme();
+    });
     const menu=document.querySelector<HTMLButtonElement>('.menu-toggle');
     const nav=document.querySelector<HTMLElement>('#site-nav');
     function close(){menu?.setAttribute('aria-expanded','false');nav?.classList.remove('open')}
@@ -75,5 +109,19 @@ const nav=[['Work','/work/'],['Lab','/lab/'],['About','/about/'],['Get in touch'
     window.addEventListener('pageshow',close);
     const mq=window.matchMedia('(min-width: 761px)');mq.addEventListener('change',close);
   </script>
+  {analyticsEnabled&&<script is:inline define:vars={{analyticsToken}}>
+    (() => {
+      if(navigator.doNotTrack==='1'||window.doNotTrack==='1'||navigator.globalPrivacyControl||navigator.connection?.saveData)return;
+      const install=()=>{
+        const script=document.createElement('script');
+        script.src='https://static.cloudflareinsights.com/beacon.min.js';
+        script.defer=true;
+        script.setAttribute('data-cf-beacon',JSON.stringify({token:analyticsToken}));
+        document.body.appendChild(script);
+      };
+      const wait=()=>setTimeout(install,900);
+      if(document.readyState==='complete')wait();else window.addEventListener('load',wait,{once:true});
+    })();
+  </script>}
 </body>
 </html>

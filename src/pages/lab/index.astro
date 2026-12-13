@@ -1,5 +1,7 @@
 ---
 import Icon from '../../components/Icon.astro';
+import {getCollection} from 'astro:content';
+const notes=await getCollection('notes',({data})=>!data.draft&&data.date<=new Date());
 import Base from '../../layouts/Base.astro';
 ---
 <Base title="Creative lab" active="Lab" description="A space for interactive media, creative coding and artistic experiments.">
@@ -12,5 +14,6 @@ import Base from '../../layouts/Base.astro';
       <article><img src="/images/between-us.svg" alt="Two interwoven fields of geometric ellipses"/><span class="mono">CONCEPT / INTERACTIVE ART</span><h3>Between Us</h3><p>What happens when the distance between two people becomes an input for an audiovisual experience?</p></article>
       <article><img src="/images/frequency.svg" alt="Abstract bars of varying height suggesting a sound waveform"/><span class="mono">CONCEPT / EXPERIMENTAL CAMPAIGN</span><h3>Frequency</h3><p>An idea for a visual identity and motion campaign that changes with sound.</p></article>
     </div>
+    {notes.length>0&&<div class="notes-lab-link"><a class="inline-link" href="/field-notes/">Field Notes <Icon name="arrow-up" size={17}/></a></div>}
   </section>
 </Base>

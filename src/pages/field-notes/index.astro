@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import {getCollection} from 'astro:content';
+const notes=(await getCollection('notes',({data})=>!data.draft&&data.date<=new Date())).sort((a,b)=>b.data.date.getTime()-a.data.date.getTime());
+const format=(d:Date)=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+---
+<Base title="Field Notes" active="Field Notes" noindex={!notes.length} description="Notes on filmmaking, design, creative coding and what I am learning.">
+ <section class="shell page-intro"><a class="back-link mono" href="/lab/"><Icon name="arrow-left" size={15}/> CREATIVE LAB</a><h1>Field Notes<span class="accent">.</span></h1><p>What I'm learning about film, design and creative technology, one idea at a time.</p></section>
+ <section class="shell notes-list">
+  {notes.length?notes.map(note=><article class="note-list-item">
+    {note.data.cover&&<a class="note-cover" href={'/field-notes/'+note.id+'/'}><ResponsiveImage src={note.data.cover} alt={note.data.coverAlt!} sizes="(max-width:760px) 90vw, 36vw"/></a>}
+    <div><p class="mono note-meta"><time datetime={note.data.date.toISOString()}>{format(note.data.date)}</time>{note.data.tags.length? ' · '+note.data.tags.join(' · '):''}</p>
+    <h2><a href={'/field-notes/'+note.id+'/'}>{note.data.title} <Icon name="arrow-up" size={24}/></a></h2><p>{note.data.description}</p></div></article>):<div class="notes-empty"><p>My first notes are still in the making. In the meantime, take a look at the experiments in the Lab.</p><a class="button outline" href="/lab/">Explore the Lab <Icon name="arrow-up" size={17}/></a></div>}
+ </section>
+</Base>

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import {getCollection,render} from 'astro:content';
+import type {CollectionEntry} from 'astro:content';
+export async function getStaticPaths(){
+ return (await getCollection('notes',({data})=>!data.draft&&data.date<=new Date())).map(note=>({params:{slug:note.id},props:{note}}));
+}
+const {note}=Astro.props as {note:CollectionEntry<'notes'>};
+const {Content}=await render(note);
+const date=note.data.date.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const minutes=Math.max(1,Math.ceil((note.body??'').trim().split(/\s+/).length/220));
+---
+<Base title={note.data.title} active="Field Notes" description={note.data.description} image={note.data.cover}>
+ <article class="shell note-article">
+  <a class="back-link mono" href="/field-notes/"><Icon name="arrow-left" size={15}/> FIELD NOTES</a>
+  <header class="note-header"><p class="mono note-meta"><time datetime={note.data.date.toISOString()}>{date}</time> · {minutes} min read</p><h1>{note.data.title}<span class="accent">.</span></h1><p>{note.data.description}</p></header>
+  {note.data.cover&&<ResponsiveImage src={note.data.cover} alt={note.data.coverAlt!} sizes="(max-width:760px) 90vw, 900px" loading="eager" class="note-hero"/>}
+  <div class="note-prose"><Content/></div>
+  <a class="inline-link" href="/field-notes/">More Field Notes <Icon name="arrow-up" size={17}/></a>
+ </article>
+</Base>

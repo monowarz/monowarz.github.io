@@ -2,6 +2,7 @@
 import type {Project} from '../data/projects';
 import {projects} from '../data/projects';
 import Icon from './Icon.astro';
+import ResponsiveImage from './ResponsiveImage.astro';
 import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 const {project:p,index=0,featured=false}=Astro.props as {project:Project,index?:number,featured?:boolean};
@@ -12,13 +13,13 @@ const hasPreview=featured&&p.preview&&existsSync(resolve(process.cwd(),'public',
 <article class:list={['project-card',featured&&'feature-card',isVertical&&'vertical-card',group&&'collection-card',p.spotlight&&'spotlight-card',hasPreview&&'has-preview']} data-category={p.category}>
   <a href={'/work/'+p.slug+'/'} class="project-link">
     <div class:list={['project-art',isVertical&&'short-art',group&&'collection-art']}>
-      {isVertical?<div class="short-triptych">{p.videos?.slice(0,3).map(v=><img src={v.poster} alt={v.title+' poster'} loading="lazy"/>)}</div>:group?<div class="design-mosaic">{group.map(x=>x&&<img src={x.cover} alt={x.alt} loading="lazy" decoding="async"/>)}</div>:<img src={p.cover} alt={p.alt} loading={featured?'eager':'lazy'} decoding="async" fetchpriority={featured?'high':'auto'}/>}
-      {hasPreview&&<video class="featured-preview" data-preview-src={p.preview} poster={p.cover} muted loop playsinline preload="none" aria-hidden="true"></video>}
+      {isVertical?<div class="short-triptych">{p.videos?.slice(0,3).map(v=><ResponsiveImage src={v.poster} alt={v.title+' poster'} sizes="(max-width:760px) 27vw, 15vw"/>)}</div>:group?<div class="design-mosaic">{group.map(x=>x&&<ResponsiveImage src={x.cover} alt={x.alt} sizes="(max-width:760px) 44vw, 23vw"/>)}</div>:<ResponsiveImage src={p.cover} alt={p.alt} sizes={featured?'(max-width:1470px) 89vw, 1312px':'(max-width:760px) 90vw, (max-width:1470px) 43vw, 632px'} loading={featured?'eager':'lazy'} fetchpriority={featured?'high':'auto'}/>}
+      {hasPreview&&<video class="featured-preview" data-preview-src={p.preview} muted loop playsinline preload="none" aria-hidden="true"></video>}
       <span class="art-badge mono">{featured?'Featured · '+p.category:p.spotlight?'Design · Spotlight':p.category}</span>
       <span class="art-arrow"><Icon name="arrow-up" size={22}/></span>
     </div>
     <div class="project-caption">
-      <div><div class="mono card-index">{String(index+1).padStart(2,'0')} / {p.kind}</div><h3>{p.title}<span aria-hidden="true"><Icon name="arrow-up" size={22}/></span></h3></div>
+      <div><div class="mono card-index">{p.kind}</div><h3>{p.title}<span aria-hidden="true"><Icon name="arrow-up" size={22}/></span></h3></div>
       <span class="mono card-year">{p.year??'SELECTED'}</span>
     </div>
     <p>{p.description}</p>

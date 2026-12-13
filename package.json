@@ -1,1 +1,21 @@
-{"name":"monowar-portfolio","version":"1.0.0","private":true,"type":"module","scripts":{"dev":"astro dev","build":"astro build","preview":"astro preview"},"dependencies":{"astro":"^5.16.0"},"engines":{"node":">=20.19.0"}}
+{
+  "name": "monowar-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "predev": "node scripts/prepare-images.mjs",
+    "prebuild": "node scripts/prepare-images.mjs",
+    "note": "node scripts/new-note.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.16.0",
+    "sharp": "0.34.5"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

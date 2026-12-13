@@ -3,6 +3,8 @@ import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import Video from '../../components/Video.astro';
 import ProjectCard from '../../components/ProjectCard.astro';
+import ResponsiveImage from '../../components/ResponsiveImage.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 import {allProjects as projects} from '../../data/projects';
 import type {Project} from '../../data/projects';
 export function getStaticPaths(){return projects.map((p,i)=>({params:{slug:p.slug},props:{project:p,index:i}}))}
@@ -12,12 +14,19 @@ const next=projects[(index+1)%projects.length];
 <Base title={p.title} active="Work" description={p.description} image={p.cover}>
   <article class="shell case-study">
     <a class="back-link mono" href="/work/"><Icon name="arrow-left" size={15}/> ALL WORK</a>
-    <header class="case-header"><span class="mono section-label">{String(index+1).padStart(2,'0')} / {p.category.toUpperCase()} {p.year?' / '+p.year:''}</span><h1>{p.title}<span class="accent">.</span></h1><p>{p.description}</p></header>
-    {p.collection?<div class="project-grid collection-projects">{p.collection.map((slug,i)=>{const item=projects.find(x=>x.slug===slug);return item&&<ProjectCard project={item} index={i}/>})}</div>:p.videos?.length===1?<Video {...p.videos[0]}/>:p.videos?.length?<div class="vertical-grid">{p.videos.map(v=><Video {...v}/>)}</div>:<figure class="case-image"><img src={p.cover} alt={p.alt}/><figcaption class="mono">PROJECT COVER / SELECTED ARTWORK</figcaption></figure>}
+    <header class="case-header"><span class="mono section-label">{p.category.toUpperCase()} {p.year?' / '+p.year:''}</span><h1>{p.title}<span class="accent">.</span></h1><p>{p.description}</p></header>
+    {p.collection?<div class="project-grid collection-projects">{p.collection.map((slug,i)=>{const item=projects.find(x=>x.slug===slug);return item&&<ProjectCard project={item} index={i}/>})}</div>:p.videos?.length===1?<Video {...p.videos[0]}/>:p.videos?.length?<div class="vertical-grid">{p.videos.map(v=><Video {...v}/>)}</div>:<figure class="case-image"><ResponsiveImage src={p.cover} alt={p.alt} sizes="(max-width:1470px) 89vw, 1312px" loading="eager"/><figcaption class="mono">PROJECT COVER / SELECTED ARTWORK</figcaption></figure>}
     <div class="case-details">
-      <aside class="case-meta"><div><span class="mono">ROLE</span><p>{p.role}</p></div><div><span class="mono">CONTEXT</span><p>{p.context}</p></div><div><span class="mono">FORMAT</span><p>{p.kind}</p></div>{p.year&&<div><span class="mono">YEAR</span><p>{p.year}</p></div>}</aside>
-      <div class="case-story">{p.sections.map(s=><section><h2>{s.title}</h2><p>{s.text}</p></section>)}{p.external?.map(l=><a href={l.url} class="button outline" target="_blank" rel="noopener noreferrer">{l.label} <Icon name="arrow-up" size={17}/></a>)}</div>
+      <aside class="case-meta"><div><span class="mono">ROLE</span><p>{p.role}</p></div><div><span class="mono">CONTEXT</span><p>{p.context}</p></div><div><span class="mono">FORMAT</span><p>{p.kind}</p></div>{p.year&&<div><span class="mono">YEAR</span><p>{p.year}</p></div>}{p.caseStudy?.tools?.length&&<div><span class="mono">TOOLS</span><p>{p.caseStudy.tools.join(" · ")}</p></div>}</aside>
+      <div class="case-story">
+      {p.caseStudy?.brief&&<section><h2>The brief</h2><p>{p.caseStudy.brief}</p></section>}
+      {p.caseStudy?.contribution&&<section><h2>My contribution</h2><p>{p.caseStudy.contribution}</p></section>}
+      {p.caseStudy?.process&&<section><h2>The process</h2><p>{p.caseStudy.process}</p></section>}
+      {p.caseStudy?.outcome&&<section><h2>The outcome</h2><p>{p.caseStudy.outcome}</p></section>}
+      {p.sections.map(s=><section><h2>{s.title}</h2><p>{s.text}</p></section>)}{p.caseStudy?.credits?.length&&<section><h2>Credits</h2><dl class="credits-list">{p.caseStudy.credits.map(c=><div><dt>{c.role}</dt><dd>{c.name}</dd></div>)}</dl></section>}{p.external?.map(l=><a href={l.url} class="button outline" target="_blank" rel="noopener noreferrer">{l.label} <Icon name="arrow-up" size={17}/></a>)}</div>
     </div>
+    {p.gallery?.length&&<ProjectGallery images={p.gallery} title="Selected artwork"/>}
+    {p.behindTheScenes?.length&&<ProjectGallery images={p.behindTheScenes} title="Behind the scenes"/>}
     <div class="next-project"><span class="mono">NEXT PROJECT</span><a href={'/work/'+next.slug+'/'}>{next.title} <span class="next-arrow"><Icon name="arrow-up" size={30}/></span></a></div>
   </article>
 </Base>

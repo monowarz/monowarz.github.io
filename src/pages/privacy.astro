@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import {siteSettings} from '../data/site';
+const enabled=/^[a-zA-Z0-9_-]{16,128}$/.test(siteSettings.analyticsToken.trim());
+---
+<Base title="Privacy" noindex={true}>
+ <article class="shell note-article">
+  <header class="note-header"><h1>Privacy<span class="accent">.</span></h1></header>
+  <div class="note-prose">
+    <p>This portfolio is a static website. Your theme preference is stored locally in your browser.</p>
+    {enabled?<p>The site uses Cloudflare Web Analytics to understand aggregate traffic and page performance. The analytics script is skipped when supported browser privacy signals or data-saving mode are enabled. Cloudflare processes analytics data under its own privacy policies.</p>:<p>No optional visitor analytics are configured on this site.</p>}
+    <p>Video players connect to YouTube when you choose to play a hosted video. External links take you to other services, which have their own privacy practices.</p>
+    <p>For questions, <a href="/contact/">get in touch</a>.</p>
+  </div>
+ </article>
+</Base>

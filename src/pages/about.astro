@@ -1,5 +1,6 @@
 ---
 import Icon from '../components/Icon.astro';
+import ResponsiveImage from '../components/ResponsiveImage.astro';
 import Base from '../layouts/Base.astro';
 import {links} from '../data/projects';
 import {experience,honors} from '../data/experience';
@@ -8,7 +9,7 @@ import {experience,honors} from '../data/experience';
   <section class="shell page-intro about-intro">
     <div class="mono section-label">03 / ABOUT ME</div>
     <h1>Artist by instinct.<br/>Technologist by curiosity<span class="accent">.</span></h1>
-    <div class="bio-grid"><figure class="bio-photo"><img src="/images/portrait.webp" alt="Monowar operating a camera against a yellow background"/><figcaption class="mono">MOHTASHIM MONOWAR · BEHIND THE CAMERA</figcaption></figure><div class="bio-text"><p class="lead">I started with a pencil, moved to a design file, learned to write code, and eventually found my way behind a camera.</p><p>I'm a filmmaker and multidisciplinary creative from Bangladesh, now studying Film & Media at Franklin & Marshall College in Lancaster, Pennsylvania. I enjoy making films, designing things and finding ways to bring technology into both.</p><p>I'm interested in how creative ideas become experiences that people don't just watch, but participate in.</p><a class="button primary" href={links.resume} target="_blank" rel="noopener noreferrer">View my résumé <Icon name="arrow-up" size={17}/></a></div></div>
+    <div class="bio-grid"><figure class="bio-photo"><ResponsiveImage src="/images/portrait.webp" alt="Portrait of Mohtashim Monowar" loading="eager"/><figcaption class="mono">MOHTASHIM MONOWAR</figcaption></figure><div class="bio-text"><p class="lead">I started with a pencil, moved to a design file, learned to write code, and eventually found my way behind a camera.</p><p>I'm a filmmaker and multidisciplinary creative from Bangladesh, now studying Film & Media at Franklin & Marshall College in Lancaster, Pennsylvania. I enjoy making films, designing things and finding ways to bring technology into both.</p><p>I'm interested in how creative ideas become experiences that people don't just watch, but participate in.</p><a class="button primary" href={links.resume} target="_blank" rel="noopener noreferrer">View my résumé <Icon name="arrow-up" size={17}/></a></div></div>
   </section>
   <section class="shell journey">
     <div class="section-head"><div><span class="mono section-label">THE JOURNEY</span><h2>Three threads<span class="accent">.</span></h2></div></div>

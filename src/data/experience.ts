@@ -1,5 +1,5 @@
 export const experience = [
-  {name:'KID Museum',role:'Multimedia & Communications Fellow',date:'Jul–Aug 2026',detail:'Frank Karel Fellowship. Directed and edited short-form social videos and a documentary short; developed multimedia plans, graphics and communications strategy.'},
+  {name:'KID Museum',role:'Multimedia & Communications Fellow',date:'2026',detail:'Frank Karel Fellowship. Directed and edited short-form social videos and a documentary short; developed multimedia plans, graphics and communications strategy.'},
   {name:'Attollo Prep',role:'Creative & Social Media Intern',date:'Feb–May 2026',detail:'Produced student interview films, operated camera and lighting, and created social and print content.'},
   {name:'Steinman Foundation',role:'Social Media & Communications Intern',date:'Sep–Dec 2025',detail:'Produced short-form and documentary video, designed branded graphics, maintained an asset library and automated elements of the publishing workflow.'},
   {name:'Mojaru EdTech',role:'Social Media Manager & IT Specialist',date:'Dec 2022–Jul 2023',detail:'Created campaign graphics and video, managed social channels and maintained the website.'},

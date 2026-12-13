@@ -4,8 +4,12 @@ import ProjectCard from '../components/ProjectCard.astro';
 import {homeProjects,links} from '../data/projects';
 import ProjectBrowser from '../components/ProjectBrowser.astro';
 import Icon from '../components/Icon.astro';
+import Video from '../components/Video.astro';
+import {showreelReady,siteSettings} from '../data/site';
+import {existsSync} from 'node:fs';
 const lead=homeProjects.find(p=>p.featured)!;
 const others=homeProjects.filter(p=>p.slug!==lead.slug);
+const showreelPoster=existsSync('public'+siteSettings.showreel.poster)?siteSettings.showreel.poster:'/images/social-card.jpg';
 ---
 <Base title="Film, design & creative technology">
   <section class="shell intro">
@@ -15,7 +19,7 @@ const others=homeProjects.filter(p=>p.slug!==lead.slug);
       <div class="intro-aside">
          <p>I'm Monowar, a filmmaker and designer with a curiosity for technology.</p>
          <p class="secondary">Currently studying Film & Media + CS + Entrepreneurship at Franklin & Marshall College.</p>
-         <div class="hero-actions"><a class="button primary" href="#selected">Explore work <Icon name="arrow-down" size={17}/></a><a class="button outline" href="/about/">About me <Icon name="arrow-up" size={17}/></a></div>
+         <div class="hero-actions"><a class="button primary" href="#selected">Explore work <Icon name="arrow-down" size={17}/></a><a class="button outline" href="/about/">About me <Icon name="arrow-up" size={17}/></a></div>{showreelReady&&<a class="inline-link" href="#showreel">Watch showreel <Icon name="play" size={16}/></a>}
       </div>
     </div>
   </section>
@@ -25,6 +29,10 @@ const others=homeProjects.filter(p=>p.slug!==lead.slug);
     <ProjectBrowser items={others} limit={6} offset={1}/>
     <div class="archive-link"><a class="inline-link" href="/work/">Full project archive <Icon name="arrow-up" size={15}/></a></div>
   </section>
+  {showreelReady&&<section class="shell showreel-section" id="showreel">
+    <div><span class="mono section-label">FILM & MOTION</span><h2>Showreel<span class="accent">.</span></h2><p>A short look at my film, editing and motion work.</p></div>
+    <Video id={siteSettings.showreel.youtubeId} poster={showreelPoster} title={siteSettings.showreel.title}/>
+  </section>}
   <section class="lab-band">
     <div class="shell lab-callout">
       <div class="lab-copy"><span class="mono section-label light-label">02 / CREATIVE LAB</span><h2>What if the medium <em>is</em> the idea<span class="accent">?</span></h2><p>This is where I try things out, from creative coding to interactive images. Play with Signal Field or take a look at some ideas for future projects.</p><a class="button light" href="/lab/">Enter the lab <Icon name="arrow-up" size={17}/></a></div>

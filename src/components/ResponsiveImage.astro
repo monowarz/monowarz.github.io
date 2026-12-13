@@ -1,0 +1,13 @@
+---
+import {existsSync, readFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+interface Props {src:string;alt:string;sizes?:string;loading?:'lazy'|'eager';fetchpriority?:'high'|'low'|'auto';class?:string}
+const {src,alt,sizes='(max-width:760px) 90vw, 45vw',loading='lazy',fetchpriority='auto',class:className}=Astro.props;
+type Item={width:number;height:number;variants:{src:string;width:number}[]};
+const file=resolve('.generated/images.json');
+const manifest:Record<string,Item>=existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{};
+const item=manifest[src];
+const variants=item?.variants??[];
+const fallback=variants.find(v=>v.width>=960)??variants.at(-1);
+---
+<img src={fallback?.src??src} srcset={variants.length?variants.map(v=>v.src+' '+v.width+'w').join(', '):undefined} sizes={variants.length?sizes:undefined} width={item?.width} height={item?.height} alt={alt} loading={loading} decoding="async" fetchpriority={fetchpriority} class={className}/>
