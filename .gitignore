@@ -4,3 +4,4 @@ dist/
 .DS_Store
 .generated/
 public/_responsive/
+*.patch
